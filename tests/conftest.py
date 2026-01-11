@@ -1,6 +1,7 @@
 """Fixtures for AI Agent HA tests."""
 
 import asyncio
+import sys
 from unittest.mock import patch, MagicMock
 
 import pytest
@@ -12,9 +13,24 @@ try:
     HOMEASSISTANT_AVAILABLE = True
 except ImportError:
     HOMEASSISTANT_AVAILABLE = False
-    # Mock Home Assistant classes for local testing
+    # Mock Home Assistant classes and modules for local testing
     HomeAssistant = MagicMock
     async_setup_component = MagicMock
+
+    # Mock the homeassistant module and its submodules
+    sys.modules['homeassistant'] = MagicMock()
+    sys.modules['homeassistant.core'] = MagicMock()
+    sys.modules['homeassistant.components'] = MagicMock()
+    sys.modules['homeassistant.components.frontend'] = MagicMock()
+    sys.modules['homeassistant.components.http'] = MagicMock()
+    sys.modules['homeassistant.config_entries'] = MagicMock()
+    sys.modules['homeassistant.exceptions'] = MagicMock()
+    sys.modules['homeassistant.helpers'] = MagicMock()
+    sys.modules['homeassistant.helpers.config_validation'] = MagicMock()
+    sys.modules['homeassistant.helpers.typing'] = MagicMock()
+    sys.modules['homeassistant.helpers.storage'] = MagicMock()
+    sys.modules['homeassistant.setup'] = MagicMock()
+    sys.modules['homeassistant.util'] = MagicMock()
 
 
 @pytest.fixture

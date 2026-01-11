@@ -92,6 +92,9 @@ class TestAIAgent:
     @pytest.mark.asyncio
     async def test_agent_error_handling(self, mock_hass):
         """Test agent error handling with invalid config."""
+        if not HOMEASSISTANT_AVAILABLE:
+            pytest.skip("Home Assistant not available")
+
         invalid_config = {"ai_provider": "invalid_provider"}
 
         with patch("custom_components.ai_agent_ha.agent.AiAgentHaAgent") as MockAgent:
